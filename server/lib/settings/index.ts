@@ -155,6 +155,7 @@ export interface MainSettings {
   mediaServerType: number;
   partialRequestsEnabled: boolean;
   singleSeasonRequests: boolean;
+  singleSeasonRequestsIncludeAdmins: boolean;
   enableSpecialEpisodes: boolean;
   locale: string;
   youtubeUrl: string;
@@ -210,6 +211,7 @@ interface FullPublicSettings extends PublicSettings {
   jellyfinServerName?: string;
   partialRequestsEnabled: boolean;
   singleSeasonRequests: boolean;
+  singleSeasonRequestsIncludeAdmins: boolean;
   enableSpecialEpisodes: boolean;
   cacheImages: boolean;
   vapidPublic: string;
@@ -436,6 +438,7 @@ class Settings {
         partialRequestsEnabled: true,
         // Fork default: keep one-season-per-request on unless turned off
         singleSeasonRequests: true,
+        singleSeasonRequestsIncludeAdmins: false,
         enableSpecialEpisodes: false,
         locale: 'en',
         youtubeUrl: '',
@@ -741,6 +744,8 @@ class Settings {
         this.data.main.partialRequestsEnabled ||
         this.data.main.singleSeasonRequests,
       singleSeasonRequests: this.data.main.singleSeasonRequests,
+      singleSeasonRequestsIncludeAdmins:
+        this.data.main.singleSeasonRequestsIncludeAdmins,
       enableSpecialEpisodes: this.data.main.enableSpecialEpisodes,
       cacheImages: this.data.main.cacheImages,
       vapidPublic: this.vapidPublic,

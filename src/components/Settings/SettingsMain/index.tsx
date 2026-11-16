@@ -74,7 +74,10 @@ const messages = defineMessages('components.Settings.SettingsMain', {
   partialRequestsEnabled: 'Allow Partial Series Requests',
   singleSeasonRequests: 'Limit Series Requests to One Season',
   singleSeasonRequestsTip:
-    'Each series request can include only one season. Users with the Manage Requests permission are exempt. Turning this on also allows partial series requests.',
+    'Each series request can include only one season. Turning this on also allows partial series requests.',
+  singleSeasonRequestsIncludeAdmins: 'Apply to Admins Too',
+  singleSeasonRequestsIncludeAdminsTip:
+    'When off, users with the Manage Requests permission can request several seasons at once.',
   enableSpecialEpisodes: 'Allow Special Episodes Requests',
   locale: 'Display Language',
   youtubeUrl: 'YouTube URL',
@@ -183,6 +186,8 @@ const SettingsMain = () => {
             blocklistedTagsLimit: data?.blocklistedTagsLimit || 50,
             partialRequestsEnabled: data?.partialRequestsEnabled,
             singleSeasonRequests: data?.singleSeasonRequests,
+            singleSeasonRequestsIncludeAdmins:
+              data?.singleSeasonRequestsIncludeAdmins,
             enableSpecialEpisodes: data?.enableSpecialEpisodes,
             cacheImages: data?.cacheImages,
             youtubeUrl: data?.youtubeUrl,
@@ -208,6 +213,8 @@ const SettingsMain = () => {
                 blocklistedTagsLimit: values.blocklistedTagsLimit,
                 partialRequestsEnabled: values.partialRequestsEnabled,
                 singleSeasonRequests: values.singleSeasonRequests,
+                singleSeasonRequestsIncludeAdmins:
+                  values.singleSeasonRequestsIncludeAdmins,
                 enableSpecialEpisodes: values.enableSpecialEpisodes,
                 cacheImages: values.cacheImages,
                 youtubeUrl: values.youtubeUrl,
@@ -609,6 +616,37 @@ const SettingsMain = () => {
                         setFieldValue(
                           'singleSeasonRequests',
                           !values.singleSeasonRequests
+                        );
+                      }}
+                    />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <label
+                    htmlFor="singleSeasonRequestsIncludeAdmins"
+                    className="checkbox-label"
+                  >
+                    <span className="mr-2">
+                      {intl.formatMessage(
+                        messages.singleSeasonRequestsIncludeAdmins
+                      )}
+                    </span>
+                    <span className="label-tip">
+                      {intl.formatMessage(
+                        messages.singleSeasonRequestsIncludeAdminsTip
+                      )}
+                    </span>
+                  </label>
+                  <div className="form-input-area">
+                    <Field
+                      type="checkbox"
+                      id="singleSeasonRequestsIncludeAdmins"
+                      name="singleSeasonRequestsIncludeAdmins"
+                      disabled={!values.singleSeasonRequests}
+                      onChange={() => {
+                        setFieldValue(
+                          'singleSeasonRequestsIncludeAdmins',
+                          !values.singleSeasonRequestsIncludeAdmins
                         );
                       }}
                     />

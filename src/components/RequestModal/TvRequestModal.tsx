@@ -85,10 +85,11 @@ const TvRequestModal = ({
   );
   const intl = useIntl();
   const { user, hasPermission } = useUser();
-  // The server enforces this too; managers are exempt there as well
+  // Mirrors the server check in MediaRequest
   const singleSeasonOnly =
     settings.currentSettings.singleSeasonRequests &&
-    !hasPermission(Permission.MANAGE_REQUESTS);
+    (settings.currentSettings.singleSeasonRequestsIncludeAdmins ||
+      !hasPermission(Permission.MANAGE_REQUESTS));
   const [searchModal, setSearchModal] = useState<{
     show: boolean;
   }>({

@@ -259,6 +259,9 @@ components:
         singleSeasonRequests:
           type: boolean
           example: false
+        singleSeasonRequestsIncludeAdmins:
+          type: boolean
+          example: false
         localLogin:
           type: boolean
           example: true

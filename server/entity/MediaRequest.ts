@@ -439,7 +439,8 @@ export class MediaRequest {
       if (
         settings.main.singleSeasonRequests &&
         finalSeasons.length > 1 &&
-        !user.hasPermission(Permission.MANAGE_REQUESTS)
+        (settings.main.singleSeasonRequestsIncludeAdmins ||
+          !user.hasPermission(Permission.MANAGE_REQUESTS))
       ) {
         if (options.isAutoRequest) {
           // Auto-requests (e.g. watchlist sync) ask for every season, so keep

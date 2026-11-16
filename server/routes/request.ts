@@ -650,10 +650,12 @@ requestRoutes.put<{ requestId: string }>(
                   });
                 }
 
+                const mainSettings = getSettings().main;
                 if (
-                  getSettings().main.singleSeasonRequests &&
+                  mainSettings.singleSeasonRequests &&
                   resultingSeasonCount > 1 &&
-                  !req.user?.hasPermission(Permission.MANAGE_REQUESTS)
+                  (mainSettings.singleSeasonRequestsIncludeAdmins ||
+                    !req.user?.hasPermission(Permission.MANAGE_REQUESTS))
                 ) {
                   return next({
                     status: 400,

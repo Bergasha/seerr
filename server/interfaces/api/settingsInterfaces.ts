@@ -42,6 +42,7 @@ export interface PublicSettingsResponse {
   mediaServerType: number;
   partialRequestsEnabled: boolean;
   singleSeasonRequests: boolean;
+  singleSeasonRequestsIncludeAdmins: boolean;
   enableSpecialEpisodes: boolean;
   cacheImages: boolean;
   vapidPublic: string;

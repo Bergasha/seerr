@@ -25,6 +25,7 @@
     "mediaServerType": 1,
     "partialRequestsEnabled": true,
     "singleSeasonRequests": false,
+    "singleSeasonRequestsIncludeAdmins": false,
     "enableSpecialEpisodes": false,
     "locale": "en"
   },
