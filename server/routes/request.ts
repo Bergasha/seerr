@@ -14,6 +14,7 @@ import {
   NoSeasonsAvailableError,
   QuotaRestrictedError,
   RequestPermissionError,
+  SingleSeasonRequestError,
 } from '@server/entity/MediaRequest';
 import SeasonRequest from '@server/entity/SeasonRequest';
 import { User } from '@server/entity/User';
@@ -338,6 +339,8 @@ requestRoutes.post<never, MediaRequest, MediaRequestBody>(
           return next({ status: 202, message: error.message });
         case BlocklistedMediaError:
           return next({ status: 403, message: error.message });
+        case SingleSeasonRequestError:
+          return next({ status: 400, message: error.message });
         default:
           return next({ status: 500, message: error.message });
       }
@@ -644,6 +647,17 @@ requestRoutes.put<{ requestId: string }>(
                   return next({
                     status: 202,
                     message: 'No seasons available to request',
+                  });
+                }
+
+                if (
+                  getSettings().main.singleSeasonRequests &&
+                  resultingSeasonCount > 1 &&
+                  !req.user?.hasPermission(Permission.MANAGE_REQUESTS)
+                ) {
+                  return next({
+                    status: 400,
+                    message: 'Only one season can be requested at a time.',
                   });
                 }
 

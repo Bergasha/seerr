@@ -40,6 +40,7 @@ export class QuotaRestrictedError extends Error {}
 export class DuplicateMediaRequestError extends Error {}
 export class NoSeasonsAvailableError extends Error {}
 export class BlocklistedMediaError extends Error {}
+export class SingleSeasonRequestError extends Error {}
 
 type MediaRequestOptions = {
   isAutoRequest?: boolean;
@@ -431,9 +432,30 @@ export class MediaRequest {
         ];
       }
 
-      const finalSeasons = requestedSeasons.filter(
+      let finalSeasons = requestedSeasons.filter(
         (rs) => !existingSeasons.includes(rs)
       );
+
+      if (
+        settings.main.singleSeasonRequests &&
+        finalSeasons.length > 1 &&
+        !user.hasPermission(Permission.MANAGE_REQUESTS)
+      ) {
+        if (options.isAutoRequest) {
+          // Auto-requests (e.g. watchlist sync) ask for every season, so keep
+          // only the first regular season that still needs requesting
+          const regularSeasons = finalSeasons.filter((sn) => sn > 0);
+          finalSeasons = [
+            Math.min(
+              ...(regularSeasons.length > 0 ? regularSeasons : finalSeasons)
+            ),
+          ];
+        } else {
+          throw new SingleSeasonRequestError(
+            'Only one season can be requested at a time.'
+          );
+        }
+      }
 
       if (finalSeasons.length === 0) {
         throw new NoSeasonsAvailableError('No seasons available to request');

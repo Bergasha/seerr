@@ -154,6 +154,7 @@ export interface MainSettings {
   blocklistedTagsLimit: number;
   mediaServerType: number;
   partialRequestsEnabled: boolean;
+  singleSeasonRequests: boolean;
   enableSpecialEpisodes: boolean;
   locale: string;
   youtubeUrl: string;
@@ -208,6 +209,7 @@ interface FullPublicSettings extends PublicSettings {
   jellyfinForgotPasswordUrl?: string;
   jellyfinServerName?: string;
   partialRequestsEnabled: boolean;
+  singleSeasonRequests: boolean;
   enableSpecialEpisodes: boolean;
   cacheImages: boolean;
   vapidPublic: string;
@@ -432,6 +434,8 @@ class Settings {
         blocklistedTagsLimit: 50,
         mediaServerType: MediaServerType.NOT_CONFIGURED,
         partialRequestsEnabled: true,
+        // Fork default: keep one-season-per-request on unless turned off
+        singleSeasonRequests: true,
         enableSpecialEpisodes: false,
         locale: 'en',
         youtubeUrl: '',
@@ -732,7 +736,11 @@ class Settings {
       streamingRegion: this.data.main.streamingRegion,
       originalLanguage: this.data.main.originalLanguage,
       mediaServerType: this.main.mediaServerType,
-      partialRequestsEnabled: this.data.main.partialRequestsEnabled,
+      // Single-season mode needs the season picker, so it implies partial requests
+      partialRequestsEnabled:
+        this.data.main.partialRequestsEnabled ||
+        this.data.main.singleSeasonRequests,
+      singleSeasonRequests: this.data.main.singleSeasonRequests,
       enableSpecialEpisodes: this.data.main.enableSpecialEpisodes,
       cacheImages: this.data.main.cacheImages,
       vapidPublic: this.vapidPublic,

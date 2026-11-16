@@ -24,6 +24,7 @@
     "trustProxy": false,
     "mediaServerType": 1,
     "partialRequestsEnabled": true,
+    "singleSeasonRequests": false,
     "enableSpecialEpisodes": false,
     "locale": "en"
   },

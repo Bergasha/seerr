@@ -256,6 +256,9 @@ components:
         partialRequestsEnabled:
           type: boolean
           example: false
+        singleSeasonRequests:
+          type: boolean
+          example: false
         localLogin:
           type: boolean
           example: true

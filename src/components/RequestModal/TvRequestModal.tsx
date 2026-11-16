@@ -39,7 +39,8 @@ const messages = defineMessages('components.RequestModal', {
   requestseasons4k:
     'Request {seasonCount} {seasonCount, plural, one {Season} other {Seasons}} in 4K',
   alreadyrequested: 'Already Requested',
-  selectseason: 'Select a Season',
+  selectseason: 'Select Season(s)',
+  selectsingleseason: 'Select a Season',
   season: 'Season',
   numberofepisodes: '# of Episodes',
   seasonnumber: 'Season {number}',
@@ -84,6 +85,10 @@ const TvRequestModal = ({
   );
   const intl = useIntl();
   const { user, hasPermission } = useUser();
+  // The server enforces this too; managers are exempt there as well
+  const singleSeasonOnly =
+    settings.currentSettings.singleSeasonRequests &&
+    !hasPermission(Permission.MANAGE_REQUESTS);
   const [searchModal, setSearchModal] = useState<{
     show: boolean;
   }>({
@@ -315,10 +320,13 @@ const TvRequestModal = ({
     }
 
     if (selectedSeasons.includes(seasonNumber)) {
-      setSelectedSeasons([]);
+      setSelectedSeasons((seasons) =>
+        seasons.filter((sn) => sn !== seasonNumber)
+      );
     } else {
-      // Only allow one season to be selected at a time
-      setSelectedSeasons([seasonNumber]);
+      setSelectedSeasons((seasons) =>
+        singleSeasonOnly ? [seasonNumber] : [...seasons, seasonNumber]
+      );
     }
   };
 
@@ -327,8 +335,27 @@ const TvRequestModal = ({
   );
 
   const toggleAllSeasons = (): void => {
-    // Single-season-at-a-time mode: select-all is disabled
-    return;
+    if (singleSeasonOnly) {
+      return;
+    }
+
+    // If the user has a quota and not enough requests for all seasons, block toggleAllSeasons
+    if (
+      quota?.tv.limit &&
+      (quota?.tv.remaining ?? 0) < unrequestedSeasons.length
+    ) {
+      return;
+    }
+
+    if (
+      data &&
+      selectedSeasons.length >= 0 &&
+      selectedSeasons.length < unrequestedSeasons.length
+    ) {
+      setSelectedSeasons(unrequestedSeasons);
+    } else {
+      setSelectedSeasons([]);
+    }
   };
 
   const isAllSeasons = (): boolean => {
@@ -429,7 +456,11 @@ const TvRequestModal = ({
                   is4k ? globalMessages.request4k : globalMessages.request
                 )
               : selectedSeasons.length === 0
-                ? intl.formatMessage(messages.selectseason)
+                ? intl.formatMessage(
+                    singleSeasonOnly
+                      ? messages.selectsingleseason
+                      : messages.selectseason
+                  )
                 : intl.formatMessage(
                     is4k ? messages.requestseasons4k : messages.requestseasons,
                     {
@@ -531,8 +562,42 @@ const TvRequestModal = ({
                       className={`w-16 bg-gray-700/80 px-4 py-3 ${
                         !settings.currentSettings.partialRequestsEnabled &&
                         'hidden'
-                      } hidden`}
-                    />
+                      }`}
+                    >
+                      <span
+                        role="checkbox"
+                        tabIndex={0}
+                        aria-checked={isAllSeasons()}
+                        onClick={() => toggleAllSeasons()}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === 'Space') {
+                            toggleAllSeasons();
+                          }
+                        }}
+                        className={`relative inline-flex h-5 w-10 flex-shrink-0 cursor-pointer items-center justify-center pt-2 focus:outline-none ${
+                          singleSeasonOnly ? 'hidden' : ''
+                        } ${
+                          quota?.tv.remaining &&
+                          quota.tv.limit &&
+                          quota.tv.remaining < unrequestedSeasons.length
+                            ? 'opacity-50'
+                            : ''
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`${
+                            isAllSeasons() ? 'bg-indigo-500' : 'bg-gray-800'
+                          } absolute mx-auto h-4 w-9 rounded-full transition-colors duration-200 ease-in-out`}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className={`${
+                            isAllSeasons() ? 'translate-x-5' : 'translate-x-0'
+                          } absolute left-0 inline-block h-5 w-5 rounded-full border border-gray-200 bg-white shadow transition-transform duration-200 ease-in-out group-focus:border-blue-300 group-focus:ring`}
+                        />
+                      </span>
+                    </th>
                     <th className="bg-gray-700/80 px-1 py-3 text-left text-xs font-medium uppercase leading-4 tracking-wider text-gray-200 md:px-6">
                       {intl.formatMessage(messages.season)}
                     </th>

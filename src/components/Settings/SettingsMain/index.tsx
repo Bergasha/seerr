@@ -72,6 +72,9 @@ const messages = defineMessages('components.Settings.SettingsMain', {
   validationApplicationUrl: 'You must provide a valid URL',
   validationApplicationUrlTrailingSlash: 'URL must not end in a trailing slash',
   partialRequestsEnabled: 'Allow Partial Series Requests',
+  singleSeasonRequests: 'Limit Series Requests to One Season',
+  singleSeasonRequestsTip:
+    'Each series request can include only one season. Users with the Manage Requests permission are exempt. Turning this on also allows partial series requests.',
   enableSpecialEpisodes: 'Allow Special Episodes Requests',
   locale: 'Display Language',
   youtubeUrl: 'YouTube URL',
@@ -179,6 +182,7 @@ const SettingsMain = () => {
             blocklistedTags: data?.blocklistedTags,
             blocklistedTagsLimit: data?.blocklistedTagsLimit || 50,
             partialRequestsEnabled: data?.partialRequestsEnabled,
+            singleSeasonRequests: data?.singleSeasonRequests,
             enableSpecialEpisodes: data?.enableSpecialEpisodes,
             cacheImages: data?.cacheImages,
             youtubeUrl: data?.youtubeUrl,
@@ -203,6 +207,7 @@ const SettingsMain = () => {
                 blocklistedTags: values.blocklistedTags,
                 blocklistedTagsLimit: values.blocklistedTagsLimit,
                 partialRequestsEnabled: values.partialRequestsEnabled,
+                singleSeasonRequests: values.singleSeasonRequests,
                 enableSpecialEpisodes: values.enableSpecialEpisodes,
                 cacheImages: values.cacheImages,
                 youtubeUrl: values.youtubeUrl,
@@ -578,6 +583,32 @@ const SettingsMain = () => {
                         setFieldValue(
                           'partialRequestsEnabled',
                           !values.partialRequestsEnabled
+                        );
+                      }}
+                    />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <label
+                    htmlFor="singleSeasonRequests"
+                    className="checkbox-label"
+                  >
+                    <span className="mr-2">
+                      {intl.formatMessage(messages.singleSeasonRequests)}
+                    </span>
+                    <span className="label-tip">
+                      {intl.formatMessage(messages.singleSeasonRequestsTip)}
+                    </span>
+                  </label>
+                  <div className="form-input-area">
+                    <Field
+                      type="checkbox"
+                      id="singleSeasonRequests"
+                      name="singleSeasonRequests"
+                      onChange={() => {
+                        setFieldValue(
+                          'singleSeasonRequests',
+                          !values.singleSeasonRequests
                         );
                       }}
                     />

@@ -254,6 +254,7 @@ CoreApp.getInitialProps = async (initialProps) => {
     originalLanguage: '',
     mediaServerType: MediaServerType.NOT_CONFIGURED,
     partialRequestsEnabled: true,
+    singleSeasonRequests: false,
     enableSpecialEpisodes: false,
     cacheImages: false,
     vapidPublic: '',
