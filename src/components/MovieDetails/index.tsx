@@ -20,6 +20,7 @@ import ManageSlideOver from '@app/components/ManageSlideOver';
 import MediaSlider from '@app/components/MediaSlider';
 import PersonCard from '@app/components/PersonCard';
 import RequestButton from '@app/components/RequestButton';
+import TitleRequestProgress from '@app/components/RequestProgress/TitleRequestProgress';
 import Slider from '@app/components/Slider';
 import StatusBadge from '@app/components/StatusBadge';
 import useDeepLinks from '@app/hooks/useDeepLinks';
@@ -31,7 +32,10 @@ import globalMessages from '@app/i18n/globalMessages';
 import ErrorPage from '@app/pages/_error';
 import { sortCrewPriority } from '@app/utils/creditHelpers';
 import defineMessages from '@app/utils/defineMessages';
-import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
+import {
+  mediaRefreshInterval,
+  requestRefreshInterval,
+} from '@app/utils/refreshIntervalHelper';
 import {
   ArrowRightCircleIcon,
   CloudIcon,
@@ -146,7 +150,12 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
   } = useSWR<MovieDetailsType>(`/api/v1/movie/${router.query.movieId}`, {
     fallbackData: movie,
     refreshInterval: (latest) =>
-      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000) ||
+      requestRefreshInterval(
+        latest?.mediaInfo?.requests,
+        latest?.mediaInfo,
+        15000
+      ),
   });
 
   const { data: ratingData } = useSWR<RatingResponse>(
@@ -701,6 +710,7 @@ const MovieDetails = ({ movie }: MovieDetailsProps) => {
       </div>
       <div className="media-overview">
         <div className="media-overview-left">
+          <TitleRequestProgress title={data} />
           {data.tagline && <div className="tagline">{data.tagline}</div>}
           <h2>{intl.formatMessage(messages.overview)}</h2>
           <p>

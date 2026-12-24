@@ -22,6 +22,7 @@ import MediaSlider from '@app/components/MediaSlider';
 import PersonCard from '@app/components/PersonCard';
 import RequestButton from '@app/components/RequestButton';
 import RequestModal from '@app/components/RequestModal';
+import TitleRequestProgress from '@app/components/RequestProgress/TitleRequestProgress';
 import Slider from '@app/components/Slider';
 import StatusBadge from '@app/components/StatusBadge';
 import Season from '@app/components/TvDetails/Season';
@@ -34,7 +35,10 @@ import globalMessages from '@app/i18n/globalMessages';
 import ErrorPage from '@app/pages/_error';
 import { sortCrewPriority } from '@app/utils/creditHelpers';
 import defineMessages from '@app/utils/defineMessages';
-import { mediaRefreshInterval } from '@app/utils/refreshIntervalHelper';
+import {
+  mediaRefreshInterval,
+  requestRefreshInterval,
+} from '@app/utils/refreshIntervalHelper';
 import {
   Disclosure,
   DisclosureButton,
@@ -149,7 +153,12 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
   } = useSWR<TvDetailsType>(`/api/v1/tv/${router.query.tvId}`, {
     fallbackData: tv,
     refreshInterval: (latest) =>
-      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000),
+      mediaRefreshInterval(latest?.mediaInfo, sawDownload, 15000) ||
+      requestRefreshInterval(
+        latest?.mediaInfo?.requests,
+        latest?.mediaInfo,
+        15000
+      ),
   });
 
   const { data: ratingData } = useSWR<RTRating>(
@@ -754,6 +763,7 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
       </div>
       <div className="media-overview">
         <div className="media-overview-left">
+          <TitleRequestProgress title={data} />
           {data.tagline && <div className="tagline">{data.tagline}</div>}
           <h2>{intl.formatMessage(messages.overview)}</h2>
           <p>

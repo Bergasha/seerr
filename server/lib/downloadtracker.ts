@@ -21,6 +21,8 @@ export interface DownloadingItem {
   estimatedCompletionTime: Date;
   title: string;
   downloadId: string;
+  trackedDownloadStatus?: string;
+  trackedDownloadState?: string;
   episode?: EpisodeNumberResult;
 }
 
@@ -99,6 +101,8 @@ class DownloadTracker {
               timeLeft: item.timeleft,
               title: item.title,
               downloadId: item.downloadId,
+              trackedDownloadStatus: item.trackedDownloadStatus,
+              trackedDownloadState: item.trackedDownloadState,
             }));
 
             if (queueItems.length > 0) {
@@ -178,6 +182,8 @@ class DownloadTracker {
               title: item.title,
               episode: item.episode,
               downloadId: item.downloadId,
+              trackedDownloadStatus: item.trackedDownloadStatus,
+              trackedDownloadState: item.trackedDownloadState,
             }));
 
             if (queueItems.length > 0) {

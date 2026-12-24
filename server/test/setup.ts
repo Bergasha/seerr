@@ -1,3 +1,4 @@
+import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import http from 'node:http';
 import https from 'node:https';
@@ -68,6 +69,9 @@ if (process.env.ALLOW_NETWORK != 'true') {
 }
 
 before(() => {
+  // On by default in this fork, while the tests request several seasons at once
+  getSettings().main.singleSeasonRequests = false;
+
   if (process.env.VERBOSE != 'true') logger.silent = true;
 });
 

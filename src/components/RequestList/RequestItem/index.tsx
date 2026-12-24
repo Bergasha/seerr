@@ -4,6 +4,7 @@ import Button from '@app/components/Common/Button';
 import CachedImage from '@app/components/Common/CachedImage';
 import ConfirmButton from '@app/components/Common/ConfirmButton';
 import RequestModal from '@app/components/RequestModal';
+import RequestProgress from '@app/components/RequestProgress';
 import StatusBadge from '@app/components/StatusBadge';
 import useDeepLinks from '@app/hooks/useDeepLinks';
 import useToasts from '@app/hooks/useToasts';
@@ -12,7 +13,7 @@ import globalMessages from '@app/i18n/globalMessages';
 import defineMessages from '@app/utils/defineMessages';
 import {
   getRequestDownloadStatus,
-  refreshIntervalHelper,
+  requestRefreshInterval,
 } from '@app/utils/refreshIntervalHelper';
 import {
   ArrowPathIcon,
@@ -315,13 +316,12 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
     NonFunctionProperties<MediaRequest>
   >(`/api/v1/request/${request.id}`, {
     fallbackData: request,
-    refreshInterval: refreshIntervalHelper(
-      {
-        downloadStatus: request.media.downloadStatus,
-        downloadStatus4k: request.media.downloadStatus4k,
-      },
-      15000
-    ),
+    refreshInterval: (latest) =>
+      requestRefreshInterval(
+        [latest ?? request],
+        (latest ?? request).media,
+        15000
+      ),
   });
 
   const [isRetrying, setRetrying] = useState(false);
@@ -784,6 +784,13 @@ const RequestItem = ({ request, revalidateList }: RequestItemProps) => {
               </ConfirmButton>
             )}
         </div>
+      </div>
+      <div className="-mt-3 rounded-b-xl bg-gray-800 px-4 pb-3 pt-6 shadow-md ring-1 ring-gray-700">
+        <RequestProgress
+          request={requestData}
+          media={requestData.media}
+          title={title}
+        />
       </div>
     </>
   );
