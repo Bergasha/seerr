@@ -28,7 +28,7 @@ const messages = defineMessages('components.RequestProgress', {
   stepDownloaded: 'Downloaded',
   stepNotReleased: 'Not released',
   stepInCinemas: 'In cinemas',
-  stepAvailable: 'On {mediaServerName}',
+  stepAvailable: 'On Shayflix',
   stateDone: 'Done',
   stateActive: 'In progress',
   stateWaiting: 'Waiting',
@@ -173,7 +173,7 @@ const RequestProgress = ({
     {
       key: 'available',
       state: steps.available,
-      label: intl.formatMessage(messages.stepAvailable, { mediaServerName }),
+      label: intl.formatMessage(messages.stepAvailable),
     },
   ];
 

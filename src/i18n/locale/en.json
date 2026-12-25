@@ -632,7 +632,7 @@
   "components.RequestProgress.stateWaiting": "Waiting",
   "components.RequestProgress.stepApproval": "Approval",
   "components.RequestProgress.stepApproved": "Approved",
-  "components.RequestProgress.stepAvailable": "On {mediaServerName}",
+  "components.RequestProgress.stepAvailable": "On Shayflix",
   "components.RequestProgress.stepDeclined": "Declined",
   "components.RequestProgress.stepDownload": "Download",
   "components.RequestProgress.stepDownloaded": "Downloaded",
