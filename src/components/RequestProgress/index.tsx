@@ -55,7 +55,7 @@ const messages = defineMessages('components.RequestProgress', {
   importing: 'Downloaded. Adding it to {mediaServerName}.',
   partial:
     'Some episodes are ready to watch. The rest will be added when available.',
-  available: 'Ready to watch on {mediaServerName}.',
+  available: 'Ready to watch on Shayflix.',
   removed: 'This was removed from {mediaServerName}.',
 });
 

@@ -609,7 +609,7 @@
   "components.RequestProgress.TitleRequestProgress.request": "Request Progress",
   "components.RequestProgress.TitleRequestProgress.season": "Season {seasonNumber}",
   "components.RequestProgress.TitleRequestProgress.yourRequest": "Your Request",
-  "components.RequestProgress.available": "Ready to watch on {mediaServerName}.",
+  "components.RequestProgress.available": "Ready to watch on Shayflix.",
   "components.RequestProgress.declined": "An admin declined this request.",
   "components.RequestProgress.downloadFailed": "The download failed.",
   "components.RequestProgress.downloadStalled": "The download is stuck at {percent}%.",
